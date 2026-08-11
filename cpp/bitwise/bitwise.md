@@ -74,3 +74,53 @@ bool isEven(int n) {
     return (n & 1) == 0;
 }
 ```
+
+### 2. Swapping Numbers Without a Temp Variable
+
+The XOR swap algorithm is a bitwise technique that swaps two integer
+values without requiring a temporary variable.
+
+**Core Properties:**
+
+- `x ^ x = 0` (any value XORed with itself is zero)
+- `x ^ 0 = x` (any value XORed with zero is unchanged)
+- XOR is both commutative and associative
+
+---
+
+#### Step-by-Step Example
+
+Let `a = 5` and `b = 9`.
+
+**Binary representations:**
+
+- `a = 0101` (5)
+- `b = 1001` (9)
+
+**Step 1:** `a = a ^ b`
+
+```text
+a = 0101 ^ 1001 = 1100 (12)
+State: a = 1100, b = 1001
+```
+
+### 3. Setting, Clearing & Toggling bits
+
+Bitwise operations are perfect for manipulating individual bits:
+
+```cpp
+// Set the nth bit
+int setBit(int num, int n) {
+    return num | (1 << n);
+}
+
+// Clear the nth bit
+int clearBit(int num, int n) {
+    return num & ~(1 << n);
+}
+
+// Toggle the nth bit
+int toggleBit(int num, int n) {
+    return num ^ (1 << n);
+}
+```
