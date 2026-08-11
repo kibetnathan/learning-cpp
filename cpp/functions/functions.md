@@ -50,3 +50,25 @@ int main() {
 // Norway
 // USA
 ```
+
+## Pass by Reference
+
+In the examples from the previous page, we used normal variables
+when we passed parameters to a function.
+
+You can also pass a reference to the function.
+
+This can be useful when you need to change the value of the argument(s):
+
+```cpp
+void changeValue(int &num) {
+  num = 50;
+}
+
+int main() {
+  int value = 10;
+  changeValue(value);  // Call the function and change the value to 50
+  cout << value;
+  return 0;
+}
+```
