@@ -46,3 +46,7 @@ several definitions of a function with the same name are provided
 in the same scope (meaning they are equally accessible), compiler
 picks the appropriate one at the compile time judging on type and
 amount of given input.
+
+```
+
+```
