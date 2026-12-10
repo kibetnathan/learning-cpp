@@ -112,7 +112,17 @@ Prefer `include/<project>/<header>.hpp` to prevent name clashes
 
 ```
 
-## Layouts
+### Contents of a C++ Project
+
+1. Source files
+2. Header Files
+3. Build Output
+4. External Librares
+5. Tests
+6. Build tool configs
+7. Docs
+
+### Layouts
 
 1. Single-File
 2. Flat Layout
@@ -123,3 +133,90 @@ Prefer `include/<project>/<header>.hpp` to prevent name clashes
 7. Monorepo
 8. Src-only
 9. Platform Specific
+
+#### 1. Single File
+
+For tiny experiments
+
+```
+project/
+└── main.cpp
+
+```
+
+#### 2. Flat Layout
+
+Best for a handful of files, utils and such
+
+```
+project/
+├── main.cpp
+├── util.cpp
+├── util.hpp
+└── Makefile
+
+```
+
+#### 3. Header only
+
+For header-only libs, templates and small utils
+
+```
+mylib/
+├── include/
+│   └── mylib/
+│       └── mylib.hpp
+└── tests/
+    └── test.cpp
+
+```
+
+#### 4. Traditional (Makefile-centric)
+
+More common in older codebases and handwritten build systems
+
+Important correction: avoid duplicate app.hpp
+
+> [!IMPORTANT]
+> Older examples sometimes show both:
+>
+> - src/app.hpp (private/internal)
+> - include/app.hpp (public)
+
+```
+project/
+├── include/
+│   └── myproj/
+│       └── app.hpp          # public API
+├── src/
+│   ├── main.cpp             # app entry point (if building an executable)
+│   ├── app.cpp              # implementation of public API
+│   └── app_internal.hpp     # private header (optional)
+├── lib/                     # vendored third-party code (optional; consider submodules instead)
+├── build/                   # build output (often ignored by VCS)
+├── Makefile
+└── README.md
+
+```
+
+### 5. Modern/CMake layout
+
+```
+project/
+├── CMakeLists.txt
+├── cmake/                   # helper cmake modules (optional)
+├── include/
+│   └── myproj/
+│       └── app.hpp
+├── src/
+│   ├── app.cpp
+│   └── main.cpp             # if you build an executable
+├── tests/
+│   ├── CMakeLists.txt
+│   └── test_app.cpp
+├── examples/                # optional
+├── docs/                    # optional
+├── tools/                   # optional scripts, clang-format, etc.
+├── cmake-presets.json       # optional but recommended
+└── README.md
+```
